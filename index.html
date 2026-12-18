@@ -25,6 +25,7 @@ button:disabled{opacity:.36;cursor:default}
 .scene .right{width:min(25vw,300px);height:auto;right:-5vw;top:-7%;rotate:165deg;animation-delay:-4s}
 @keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
 main{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:clamp(14px,3vh,28px) 14px;overflow:hidden}
+main:has(.viewer:not([hidden])){align-items:start;justify-items:center;padding:12px 14px;overflow:visible}
 .opening,.viewer{display:flex;align-items:center;flex-direction:column;justify-content:center;width:100%;gap:16px}
 .opening{min-height:calc(100svh - 32px);gap:16px}
 .intro-label{text-transform:uppercase;letter-spacing:.25em;font-family:Arial,sans-serif;font-size:10px;color:#ebdfba;text-align:center}
@@ -51,56 +52,55 @@ main{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:grid
 .opening.leaving{animation:openOut .65s ease-in both}
 @keyframes openOut{to{opacity:0;transform:translateY(-12px) scale(1.04);filter:blur(2px)}}
 @keyframes arrive{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-.viewer{max-width:900px;gap:13px;animation:arrive .55s ease both}
-.toolbar{width:min(100%,520px);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.viewer{max-width:900px;gap:8px;justify-content:flex-start;animation:arrive .55s ease both}
+.toolbar{width:min(100%,445px);height:33px;min-height:33px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-shrink:0}
 /* Understated, compact invitation navigation */
-.date-navigation{width:min(100%,445px);display:flex;flex-direction:column;align-items:center;gap:1px}
-.date-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,280px);gap:14px}
-.date-tab{position:relative;border:0;border-radius:0;background:transparent;min-height:44px;padding:9px 5px 11px;color:#d0d2be;text-align:center;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:4px;transition:color .18s}
-.date-tab .weekday,.date-tab .date-number{font:13px Georgia,serif;text-transform:uppercase;letter-spacing:.065em;color:inherit;white-space:nowrap}
+.date-navigation{width:min(100%,445px);height:96px;min-height:96px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0}
+.date-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,250px);gap:9px}
+.date-tab{position:relative;border:0;border-radius:0;background:transparent;height:44px;min-height:44px;padding:8px 4px 10px;color:#d0d2be;text-align:center;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:4px;transition:color .18s}
+.date-tab .weekday,.date-tab .date-number{font:12px Georgia,serif;text-transform:uppercase;letter-spacing:.065em;color:inherit;white-space:nowrap}
 .date-tab[aria-pressed="true"]{color:#fff0d4}
-.date-tab[aria-pressed="true"]::after{content:"";position:absolute;left:50%;bottom:3px;transform:translateX(-50%);width:74%;max-width:100px;height:1.5px;background:#dec49b;border-radius:1px}
+.date-tab[aria-pressed="true"]::after{content:"";position:absolute;left:50%;bottom:3px;transform:translateX(-50%);width:65%;max-width:85px;height:1.5px;background:#dec49b;border-radius:1px}
 .date-tab:not([aria-pressed="true"]):hover,.event-tab:not([aria-pressed="true"]):hover{color:#fff2db}
-.event-tabs{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);width:100%;gap:5px}
+.event-tabs{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr) minmax(0,1fr);width:min(100%,390px);height:52px;min-height:52px;gap:4px}
 .event-tabs.wedding-events{grid-template-columns:repeat(2,minmax(0,1fr));max-width:290px}
-.event-tab{position:relative;border:0;border-radius:0;color:#dcddcb;background:transparent;padding:6px 4px 10px;min-height:48px;font:13px/1.18 Georgia,serif;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;text-align:center}
+.event-tab{position:relative;border:0;border-radius:0;color:#dcddcb;background:transparent;padding:5px 3px 9px;min-height:48px;font:12.5px/1.16 Georgia,serif;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;text-align:center}
 .event-tab .event-time{font:11.5px/1.15 Arial,sans-serif;color:#c5c7b3;white-space:nowrap}
 .event-tab[aria-pressed="true"]{color:#fff0d4}
 .event-tab[aria-pressed="true"] .event-time{color:#e7cfa1}
 .event-tab[aria-pressed="true"]::after{content:"";position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:26px;height:1px;background:#dec49b}
-.viewer:has(.event-tabs:not([hidden])) .stage{width:min(100%,445px,max(230px,calc((100svh - 305px)*.707)))}
-.viewer:not(:has(.event-tabs:not([hidden]))) .stage{width:min(100%,445px,max(230px,calc((100svh - 255px)*.707)))}
-.toolbar button{border:0;background:transparent;color:#f5e7c8;display:flex;align-items:center;gap:6px;min-height:36px;padding:3px 6px;font-size:13px}
+
+.toolbar button{border:0;background:transparent;color:#f5e7c8;display:flex;align-items:center;gap:6px;min-height:33px;padding:3px 6px;font-size:12px}
 .brand{font-size:13px;letter-spacing:.10em;text-transform:uppercase;color:#eee2c6;text-align:center}
-.stage{position:relative;width:min(100%,445px,calc((100svh - 215px)*.707));min-width:0;aspect-ratio:595.5/842.25;perspective:1300px;touch-action:pan-y;user-select:none}
+.stage{position:relative;width:min(100%,445px,max(215px,calc((100svh - 260px)*.707)));flex-shrink:0;min-width:0;aspect-ratio:595.5/842.25;perspective:1300px;touch-action:pan-y;user-select:none}
 .stage::before,.stage::after{content:"";position:absolute;inset:3px 5px;background:#e7e0ca;border-radius:3px;transform:rotate(-2.4deg) translate(-4px,2px);box-shadow:0 4px 18px #1c241769;opacity:.78;z-index:0}
 .stage::after{transform:rotate(2deg) translate(4px,2px);opacity:.7}
 .card-stack{position:absolute;inset:0;z-index:1;filter:drop-shadow(0 13px 22px #101a11a3)}
 .card-page{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#f6f0e6;border-radius:3px;transform-origin:center;display:block;backface-visibility:hidden;pointer-events:none}
 .card-page.active{z-index:2}
 .card-page.incoming{z-index:3}
-.controls{display:flex;align-items:center;justify-content:center;gap:20px}
-.nav{min-width:44px;width:44px;height:44px;border-radius:50%;border:1px solid #e3d7b26b;color:#f8ecd2;background:#ffffff0c;font-family:Arial,sans-serif;font-size:23px;display:grid;place-items:center;line-height:1;transition:background .2s}
-.nav:not(:disabled):hover{background:#ffffff28}
-.dots{display:flex;align-items:center;gap:10px;min-height:44px}
-.dot{width:18px;height:34px;display:grid;place-items:center;padding:0;border:0;background:none}
-.dot::before{content:"";width:7px;height:7px;border:1px solid #efe0b9;border-radius:50%;transition:background .2s,transform .2s}
-.dot[aria-current="true"]::before{background:#eee1b4;transform:scale(1.45)}
-.action-row{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:65px}
-.map-link{color:#39452a;background:#f1e8d1;border-radius:40px;text-decoration:none;padding:10px 18px;font-size:13px;display:inline-flex;align-items:center;gap:8px;min-height:40px}
+/* Minimal, stable footer: six position dots and a fixed location area */
+.controls{display:flex;align-items:center;justify-content:center;width:100%;height:32px;min-height:32px;flex-shrink:0}
+.dots{display:flex;align-items:center;justify-content:center;gap:1px;height:32px}
+.dot{width:26px;height:32px;display:grid;place-items:center;padding:0;border:0;background:none;border-radius:16px}
+.dot::before{content:"";width:6px;height:6px;border:0;border-radius:50%;background:#919a80;transition:background .2s,transform .2s}
+.dot[aria-current="true"]::before{background:#ead1a4;transform:scale(1.4)}
+.dot:hover::before{background:#dcceae}
+.action-row{display:grid;place-items:center;width:100%;height:44px;min-height:44px;flex-shrink:0}
+.map-link{color:#39452a;background:#f0e6cd;border:1px solid #d7c89e;border-radius:40px;text-decoration:none;padding:9px 15px;font:12.5px Georgia,serif;display:inline-flex;align-items:center;gap:8px;min-height:40px;white-space:nowrap}
+.map-link:hover{background:#fff1d3}
+.map-pin{position:relative;width:12px;height:12px;border:1.5px solid currentColor;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:inline-block;flex-shrink:0}
+.map-pin::after{content:"";position:absolute;inset:2.5px;border:1px solid currentColor;border-radius:50%}
 .hint{font-family:Arial,sans-serif;font-size:11px;color:#e5dfc5;letter-spacing:.04em;text-align:center;line-height:1.2}
 .page-status{position:absolute;overflow:hidden;width:1px;height:1px;clip:rect(0,0,0,0);white-space:nowrap}
 @media (min-width:760px){
-  .viewer{gap:14px}
-  .stage{width:min(440px,calc((100svh - 218px)*.707))}
   .scene .left{opacity:.34}.scene .right{opacity:.3}
 }
 @media (max-width:430px){
   main{padding:10px 16px}
   .toolbar{padding:0 5px}
-  .viewer{gap:10px}
-  .stage{width:min(100%,calc((100svh - 190px)*.707))}
-  .action-row{min-height:58px}
+  main:has(.viewer:not([hidden])){padding:8px 14px 12px}
+  .viewer{gap:7px}
   .brand{font-size:11px}
   .scene .left{width:60vw;left:-25vw;opacity:.18}
   .scene .right{width:50vw;right:-20vw;opacity:.18}
@@ -108,7 +108,7 @@ main{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:grid
 @media (max-height:560px) and (orientation:landscape){
   main{padding:12px}
   .opening,.viewer{min-height:0;gap:10px}
-  .invite,.stage,.viewer:has(.event-tabs:not([hidden])) .stage,.viewer:not(:has(.event-tabs:not([hidden]))) .stage{width:min(75vw,320px)}
+  .invite,.stage{width:min(75vw,320px)}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
@@ -165,13 +165,11 @@ main{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:grid
    </div>
   </div>
   <div class="controls">
-   <button class="nav" id="prevBtn" type="button" aria-label="Previous card" disabled>‹</button>
    <div class="dots" id="dots" role="group" aria-label="Choose invitation card"></div>
-   <button class="nav" id="nextBtn" type="button" aria-label="Next card">›</button>
   </div>
   <div class="action-row">
-   <a class="map-link" id="mapLink" href="#" target="_blank" rel="noopener noreferrer" hidden>↗ &nbsp;Open location in Google Maps</a>
-   <div class="hint" id="hint">Swipe or use the arrows to view the invitation</div>
+   <a class="map-link" id="mapLink" href="#" target="_blank" rel="noopener noreferrer" hidden><span class="map-pin" aria-hidden="true"></span>Open in Google Maps</a>
+   <div class="hint" id="hint">Swipe to explore</div>
   </div>
   <div class="page-status" id="status" role="status" aria-live="polite"></div>
  </section>
@@ -191,7 +189,7 @@ main{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:grid
  const $ = id => document.getElementById(id);
  const opening=$("opening"), viewer=$("viewer"), stack=$("stack"), stage=$("stage"), dots=$("dots"), map=$("mapLink");
  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
- let idx=0, active=$("activeImage"), busy=false, autoplay=null, touchStart=null, openPending=false, weddingEvent="baraat";
+ let idx=0, active=$("activeImage"), busy=false, autoplay=null, touchStart=null, openPending=false, weddingEvent="baraat", pendingPage=null;
  // Decode all cards in the background so the shuffle remains smooth.
  const preload=pages.map(src=>{const image=new Image();image.src=src;return image;});
  details.forEach((p,n)=>{
@@ -212,23 +210,26 @@ main{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:grid
    [...$("jan1Events").querySelectorAll("button")].forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.page)===idx)));
    $("baraatTab").setAttribute("aria-pressed",String(weddingEvent==="baraat"));
    $("hastTab").setAttribute("aria-pressed",String(weddingEvent==="hast"));
-   $("prevBtn").disabled=idx===0;
-   $("nextBtn").disabled=idx===pages.length-1;
    $("status").textContent=`Card ${idx+1} of ${pages.length}: ${details[idx].title}`;
-   $("hint").textContent=idx===pages.length-1?"With warm regards · End of invitation":"Swipe or use the arrows to view the invitation";
+   $("hint").textContent="Swipe to explore";
+   $("hint").hidden=idx!==0;
    if(details[idx].map){
      map.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(details[idx].map);
      map.hidden=false;
    }else{map.hidden=true;map.removeAttribute("href")}
  }
  function change(n,instant=false){
-   if(n<0 || n>=pages.length || n===idx || busy)return;
+   if(n<0 || n>=pages.length)return;
+   if(busy){pendingPage={n,instant};return}
+   if(n===idx)return;
    const direction=n>idx?1:-1;
    const image=new Image();image.className="card-page incoming";image.src=pages[n];image.alt=details[n].alt;image.draggable=false;
    stack.appendChild(image);busy=true;
    if(n===4&&idx!==4)weddingEvent="baraat";
    idx=n;update();
-   const finish=()=>{active.remove();image.className="card-page active";active=image;busy=false};
+   const finish=()=>{active.remove();image.className="card-page active";active=image;busy=false;
+     if(pendingPage){const next=pendingPage;pendingPage=null;change(next.n,next.instant)}
+   };
    if(instant||reduced.matches||!image.animate){finish();return}
    const duration=460;
    active.animate([
@@ -251,7 +252,7 @@ main{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:grid
      viewer.hidden=false;openPending=false;
      if(target!==idx)change(target,true);
      update();
-     $("nextBtn").focus({preventScroll:true});
+     dots.children[idx]?.focus({preventScroll:true});
    },delay);
  }
  function pause(){
@@ -274,8 +275,6 @@ main{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:grid
  $("jan1Events").querySelectorAll("button").forEach(button=>button.addEventListener("click",()=>{pause();change(Number(button.dataset.page))}));
  $("baraatTab").addEventListener("click",()=>{pause();weddingEvent="baraat";update()});
  $("hastTab").addEventListener("click",()=>{pause();weddingEvent="hast";update()});
- $("prevBtn").addEventListener("click",()=>{pause();change(idx-1)});
- $("nextBtn").addEventListener("click",()=>{pause();change(idx+1)});
  $("homeBtn").addEventListener("click",()=>{
    if(busy)return;
    pause();change(0,true);viewer.hidden=true;opening.hidden=false;$("openBtn").focus({preventScroll:true});
